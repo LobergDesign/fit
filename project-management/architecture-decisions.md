@@ -24,7 +24,6 @@ Mapper oprettes først, når der er en fil til dem.
 
 ## modern nuxt files structure
 
-- Komponenter navngives i PascalCase.
 - Composables starter med `use`.
 
 ## data fetching
@@ -33,7 +32,7 @@ Mapper oprettes først, når der er en fil til dem.
 - `server/utils/hygraph.ts` er det eneste sted, der kalder Hygraph. Den sender query og token og håndterer fejl.
 - Queries og mutations ligger som `.graphql`-filer i `server/graphql/`. Codegen genererer typerne ud fra dem.
 - Forsiden henter hele ugen med øvelser i ét kald, så et træningspas åbner uden et nyt.
-- Læsning bruger Nitros cache med standardindstillinger. RM-opdateringer caches ikke.
+- Nitros cache bruges ikke.
 
 ## security
 

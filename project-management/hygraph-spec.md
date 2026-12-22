@@ -38,12 +38,14 @@ To modeller med samme felter.
 | ------------- | ------------------------------ | ----------------- |
 | dayOfWeek\*   | DayOfWeek                      | Alle              |
 | sessionType\* | SessionType                    | Alle              |
-| name          | Single line text, title        | Personal          |
+| name\*        | Single line text, title        | Alle              |
 | warmup        | WarmupSessionExercise, flere   | Personal          |
 | strength      | StrengthSessionExercise, flere | Personal          |
 | mobility      | MobilitySessionExercise, flere | Personal          |
-| duration      | Float, minutter                | Swimming, Running |
+| duration      | Float, minutter                | Alle              |
 | distance      | Float, km                      | Running           |
+
+`duration` er den forventede tid, fx 30, og udfyldes ved Swimming og Running.
 
 ### WeeklyTrainingPlan
 
@@ -89,5 +91,6 @@ To components med samme felter.
 
 ## Regler for websitet
 
-- Betingede felter kan ikke være påkrævede i Hygraph, så `name`, `duration` og `distance` kan mangle på et pas.
+- `name` vises kun for Personal. De øvrige typer får navn efter træningstypen.
+- Hygraph returnerer kun 10 entries som standard, så `first` sættes på alle lister (højst 100).
 - En RM-opdatering skal både gemmes og publiceres.

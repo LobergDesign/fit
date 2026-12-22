@@ -51,12 +51,12 @@ Under slideren vises en kompakt liste over alle træningspas i indeværende uge.
 
 Eksempel:
 
-- Tirsdag – Upper Body
-- Onsdag – ARCA WOD
-- Torsdag – Lower Body
-- Fredag – Mobility
-- Fredag – Svømning
-- Søndag – Løb
+- Tuesday – Upper Body
+- Wednesday – ARCA WOD
+- Thursday – Lower Body
+- Friday – Mobility
+- Friday – Swimming
+- Sunday – Running
 
 Listen skal:
 
@@ -147,12 +147,12 @@ Faste træningstyper, som kan tilføjes til træningsugen uden at sammensætte e
 
 | Type             | Input                           |
 | ---------------- | ------------------------------- |
-| ARCA – WOD       | Ingen                           |
-| ARCA – Endurance | Ingen                           |
-| ARCA – Strength  | Ingen                           |
-| ARCA – Mobility  | Ingen                           |
-| Svømning         | Tid i minutter                  |
-| Løb              | Distance i km og tid i minutter |
+| ARCA WOD         | Ingen                           |
+| ARCA Endurance   | Ingen                           |
+| ARCA Strength    | Ingen                           |
+| ARCA Mobility    | Ingen                           |
+| Swimming         | Tid i minutter                  |
+| Running          | Distance i km og tid i minutter |
 
 Ugedag og rækkefølge defineres for alle træningspas.
 
@@ -168,19 +168,11 @@ Varighed og distance er planlagte værdier, ikke registreringer af gennemført t
 
 ## 4. Hygraph – Content Models
 
-Hygraph fungerer som den centrale kilde til øvelser, træningspas, træningsplan og maxvægte.
+Hygraph fungerer som den centrale kilde til øvelser, træningspas, træningsplan og maxvægte. Felterne står i `hygraph-spec.md`.
 
 ### 4.1 Strength Exercise
 
 Bibliotek over genanvendelige styrkeøvelser.
-
-| Felt         | Indhold       | Påkrævet |
-| ------------ | ------------- | -------- |
-| Name         | Øvelsens navn | Ja       |
-| Equipment    | Udstyr        | Nej      |
-| Description  | Beskrivelse   | Nej      |
-| One Rep Max  | 1RM i kg      | Nej      |
-| Five Rep Max | 5RM i kg      | Nej      |
 
 Hver øvelse har ét centralt sæt RM-værdier, uanset hvor mange træningspas den indgår i.
 
@@ -188,27 +180,11 @@ Hver øvelse har ét centralt sæt RM-værdier, uanset hvor mange træningspas d
 
 Bibliotek over genanvendelige opvarmningsøvelser.
 
-| Felt        | Indhold             | Påkrævet |
-| ----------- | ------------------- | -------- |
-| Name        | Øvelsens navn       | Ja       |
-| Equipment   | Udstyr              | Nej      |
-| Description | Beskrivelse         | Nej      |
-| Max Weight  | Maxvægt i kg        | Nej      |
-| Duration    | Varighed i minutter | Nej      |
-
 Værdier vedligeholdes udelukkende i Hygraph.
 
 ### 4.3 Mobility Exercise
 
 Bibliotek over genanvendelige mobility-øvelser.
-
-| Felt        | Indhold             | Påkrævet |
-| ----------- | ------------------- | -------- |
-| Name        | Øvelsens navn       | Ja       |
-| Equipment   | Udstyr              | Nej      |
-| Description | Beskrivelse         | Nej      |
-| Max Weight  | Maxvægt i kg        | Nej      |
-| Duration    | Varighed i minutter | Nej      |
 
 Værdier vedligeholdes udelukkende i Hygraph.
 
@@ -216,33 +192,11 @@ Værdier vedligeholdes udelukkende i Hygraph.
 
 Definerer, hvordan en øvelse skal udføres i et specifikt træningspas.
 
-| Felt          | Indhold                  | Påkrævet         |
-| ------------- | ------------------------ | ---------------- |
-| Exercise      | Reference til øvelse     | Ja               |
-| Sets          | Antal sæt                | Nej              |
-| Reps          | Antal gentagelser        | Nej              |
-| Weight        | Fast vægt i kg           | Nej              |
-| RM Percentage | Procent af RM            | Nej              |
-| RM Type       | 1RM eller 5RM            | Ved RM-beregning |
-| Duration      | Varighed i minutter      | Nej              |
-| Notes         | Specifikke instruktioner | Nej              |
-
 Samme øvelse skal kunne anvendes i flere træningspas med forskellige sæt, gentagelser, vægte og instruktioner.
 
 ### 4.5 Training Session
 
 Definerer et individuelt træningspas i den ugentlige træningsplan.
-
-| Felt         | Indhold                           |
-| ------------ | --------------------------------- |
-| Name         | Navn, ved Personal                |
-| Day of Week  | Mandag – søndag                   |
-| Session Type | Træningstype                      |
-| Warm-up      | Ordnet liste af Session Exercises |
-| Strength     | Ordnet liste af Session Exercises |
-| Mobility     | Ordnet liste af Session Exercises |
-| Duration     | Varighed i minutter               |
-| Distance     | Distance i km                     |
 
 **Session Type**
 
@@ -268,11 +222,6 @@ Alle træningstyper kræver en ugedag.
 ### 4.6 Weekly Training Plan
 
 Den overordnede tilbagevendende træningsplan.
-
-| Felt              | Indhold                     |
-| ----------------- | --------------------------- |
-| Name              | Træningsplanens navn        |
-| Training Sessions | Ordnet liste af træningspas |
 
 **Funktionelle krav**
 
@@ -333,10 +282,9 @@ Eksempel:
 
 **Regler**
 
-- Beregnet træningsvægt vises i kg.
+- Beregnet træningsvægt vises i kg med højst 1 decimal.
 - Faste træningsvægte påvirkes ikke af RM-opdateringer.
 - RM-baserede vægte anvender altid den aktuelle RM-værdi.
-- Fast vægt og procentbaseret vægt må ikke defineres samtidigt for samme træningsinstruktion.
 - Manglende RM-værdier skal fremgå tydeligt.
 - Manglende RM-værdier må ikke resultere i en beregnet vægt på 0 kg.
 - RM-beregninger anvendes kun til styrkeøvelser.
@@ -346,7 +294,7 @@ Eksempel:
 ### 5.5 Opdatering af maxvægte
 
 - 1RM og 5RM kan opdateres uafhængigt.
-- Decimaltal understøttes.
+- Decimaltal understøttes med både komma og punktum.
 - Negative værdier accepteres ikke.
 - Manglende værdier repræsenteres som tomme værdier.
 - En opdatering erstatter den tidligere værdi.
@@ -363,6 +311,8 @@ Session Exercise indeholder den specifikke træningsinstruktion.
 
 En specifik varighed angivet i træningspasset har forrang over standardvarigheden fra øvelsesbiblioteket.
 
+Varighed under 1 minut vises i sekunder.
+
 En maxvægt fra øvelsesbiblioteket skal ikke automatisk betragtes som den planlagte træningsvægt.
 
 ## 6. Generelle krav
@@ -371,6 +321,7 @@ En maxvægt fra øvelsesbiblioteket skal ikke automatisk betragtes som den planl
 - Almindeligt Nuxt-website, ikke en native app eller PWA.
 - Primært fokus på mobil brug under træning.
 - Desktop understøttes.
+- Al tekst på websitet er på engelsk, og vægte vises i kg.
 - Websitet skal ikke indekseres.
 - Der er ingen login. Alle med URL'en kan se planen og ændre 1RM og 5RM.
 - Navigationen skal være simpel og forudsigelig.
@@ -412,6 +363,11 @@ En maxvægt fra øvelsesbiblioteket skal ikke automatisk betragtes som den planl
 - [ ] Jeg kan opdatere 1RM og 5RM direkte fra et træningspas.
 - [ ] RM-opdateringer afspejles i alle relevante træningspas.
 - [ ] Træningsugen gentages automatisk.
+- [ ] Ændringer i Hygraph vises på websitet.
+- [ ] Manglende RM-værdier fremgår tydeligt.
+- [ ] Jeg kan se, om en RM-ændring er gemt.
+- [ ] Fejl og tom plan viser en besked.
+- [ ] Websitet indekseres ikke.
 
 ## 8. Succeskriterium
 
