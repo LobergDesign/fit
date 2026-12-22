@@ -83,6 +83,7 @@ Træningspasset opdeles i tre sektioner:
 - Øvelsesnavn
 - Sæt og gentagelser
 - Vægt
+- Maxvægt som en lille label, hvis øvelsen har en
 - Varighed
 - Eventuelle instruktioner
 
@@ -101,6 +102,7 @@ Træningspasset opdeles i tre sektioner:
 - Øvelsesnavn
 - Sæt og gentagelser
 - Vægt
+- Maxvægt som en lille label, hvis øvelsen har en
 - Varighed
 - Eventuelle instruktioner
 
@@ -241,7 +243,6 @@ Definerer et individuelt træningspas i den ugentlige træningsplan.
 | Mobility     | Ordnet liste af Session Exercises |
 | Duration     | Varighed i minutter               |
 | Distance     | Distance i km                     |
-| Notes        | Eventuelle instruktioner          |
 
 **Session Type**
 
@@ -257,7 +258,7 @@ Definerer et individuelt træningspas i den ugentlige træningsplan.
 
 De relevante felter afhænger af den valgte træningstype.
 
-- Personal: Navn, Warm-up, Strength, Mobility og Notes.
+- Personal: Navn, Warm-up, Strength og Mobility.
 - ARCA: Ingen yderligere træningsdata.
 - Swimming: Duration.
 - Running: Duration og Distance.
@@ -306,7 +307,7 @@ Slideren vælger automatisk et træningspas efter følgende prioritering:
 
 Alle træningstyper indgår i prioriteringen.
 
-Hvis slideren viser et kommende træningspas fra næste uge, skal datoen gøre dette tydeligt. Listen under slideren viser fortsat indeværende uge.
+Hvis slideren viser et kommende træningspas fra næste uge, skal datoen gøre dette tydeligt. Man kan bladre videre gennem hele næste uge. Listen under slideren viser fortsat indeværende uge.
 
 Der registreres ikke, om et træningspas er gennemført.
 
@@ -371,37 +372,13 @@ En maxvægt fra øvelsesbiblioteket skal ikke automatisk betragtes som den planl
 - Primært fokus på mobil brug under træning.
 - Desktop understøttes.
 - Websitet skal ikke indekseres.
-- Kun autoriseret adgang må kunne ændre data.
+- Der er ingen login. Alle med URL'en kan se planen og ændre 1RM og 5RM.
 - Navigationen skal være simpel og forudsigelig.
 - Træningsinformation skal være hurtigt tilgængelig.
 - Manglende data og fejl håndteres uden at ødelægge overblikket.
-- UI/UX og tekniske implementeringsvalg defineres separat.
+- UI/UX defineres i `design.md` og tekniske valg i `architecture-decisions.md`.
 
-## 7. Out of Scope
-
-- Træningsplanlægning fra websitet.
-- Oprettelse eller sletning af øvelser fra websitet.
-- Redigering af træningspas fra websitet.
-- Flytning eller ændring af træningsdage fra websitet.
-- Håndtering af flere træningsprogrammer.
-- Alternative øvelser.
-- Automatisk generering af træningsprogrammer.
-- Automatisk progression.
-- Træningsanbefalinger.
-- Registrering af gennemført træning.
-- Registrering af faktisk løftet vægt.
-- Registrering af faktisk løbedistance eller svømmetid.
-- Registrering af individuelle sæt og gentagelser.
-- Træningshistorik og RM-historik.
-- Statistik og grafer.
-- Timere og stopure.
-- Notifikationer.
-- Gamification.
-- Eksterne træningsintegrationer.
-- Flere brugere.
-- Native app eller PWA.
-
-## 8. Acceptkriterier for MVP
+## 7. Acceptkriterier for MVP
 
 ### Hygraph
 
@@ -436,7 +413,7 @@ En maxvægt fra øvelsesbiblioteket skal ikke automatisk betragtes som den planl
 - [ ] RM-opdateringer afspejles i alle relevante træningspas.
 - [ ] Træningsugen gentages automatisk.
 
-## 9. Succeskriterium
+## 8. Succeskriterium
 
 Jeg skal kunne åbne websitet, straks se hvad jeg skal træne, gennemføre min træning og lukke websitet igen.
 

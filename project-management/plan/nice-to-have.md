@@ -2,4 +2,8 @@
 
 ## tema styring
 
-## estimimeret forøgelse af max rep baseret på videnskab
+## estimeret forøgelse af max rep baseret på videnskab
+
+## google login
+
+## noter på et træningspas
